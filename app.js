@@ -1,12 +1,12 @@
 const products = [
-  { id: 1, name: "Wireless Mouse", category: "Peripherals", price: 18.0, stock: 18, image: "images/Wireless Mouse.jpg" },
-  { id: 2, name: "Mechanical Keyboard", category: "Peripherals", price: 45.0, stock: 12, image: "images/Mechanical Keyboard.jpg" },
-  { id: 3, name: "RGB Gaming Headset", category: "Audio", price: 35.0, stock: 8, image: "images/RGB Gaming Headset.jpg" },
-  { id: 4, name: "Aluminum Laptop Stand", category: "Desk", price: 28.0, stock: 14, image: "images/Aluminum Laptop Stand.jpg" },
-  { id: 5, name: "24-inch Curved Monitor", category: "Displays", price: 149.0, stock: 5, image: "images/24-inch Curved Monitor.jpg" },
-  { id: 6, name: "SSD 1TB NVMe", category: "Storage", price: 59.0, stock: 7, image: "images/SSD 1TB NVMe (990 PRO).jpg" },
-  { id: 7, name: "USB Flash Drive", category: "Storage", price: 12.5, stock: 25, image: "images/USB Flash Drive.jpg" },
-  { id: 8, name: "Gaming Desktop PC", category: "Desktops", price: 699.0, stock: 4, image: "images/Destop.jpg" }
+  { id: 1, name: "Wireless Mouse", category: "Peripherals", price: 18.0, stock: 18, image: "images/logo/Wireless Mouse.jpg" },
+  { id: 2, name: "Mechanical Keyboard", category: "Peripherals", price: 45.0, stock: 12, image: "images/logo/Mechanical Keyboard.jpg" },
+  { id: 3, name: "RGB Gaming Headset", category: "Audio", price: 35.0, stock: 8, image: "images/logo/RGB Gaming Headset.jpg" },
+  { id: 4, name: "Aluminum Laptop Stand", category: "Desk", price: 28.0, stock: 14, image: "images/logo/Aluminum Laptop Stand.jpg" },
+  { id: 5, name: "24-inch Curved Monitor", category: "Displays", price: 149.0, stock: 5, image: "images/logo/24-inch Curved Monitor.jpg" },
+  { id: 6, name: "SSD 1TB NVMe", category: "Storage", price: 59.0, stock: 7, image: "images/logo/SSD 1TB NVMe (990 PRO).jpg" },
+  { id: 7, name: "USB Flash Drive", category: "Storage", price: 12.5, stock: 25, image: "images/logo/USB Flash Drive.jpg" },
+  { id: 8, name: "Gaming Desktop PC", category: "Desktops", price: 699.0, stock: 4, image: "images/logo/Destop.jpg" }
 ];
 
 let cart = [];
