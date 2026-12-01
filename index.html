@@ -53,6 +53,45 @@
         </div>
         <button id="checkoutBtn" class="primary-btn" type="button">Checkout</button>
       </div>
+      <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div id="checkoutBackdrop" class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="checkoutTitle">Checkout</h2>
+        <button id="closeCheckoutBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="phoneNumber">Phone number</label>
+          <input id="phoneNumber" type="tel" required placeholder="012345678" />
+        </div>
+        <div class="form-group">
+          <label for="deliveryAddress">Delivery address</label>
+          <textarea id="deliveryAddress" rows="3" required placeholder="Street, District, Province/City..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment method</label>
+          <div class="payment-options">
+            <label><input type="radio" name="payment" value="Cash on delivery" checked /> Cash on delivery</label>
+            <label><input type="radio" name="payment" value="ABA KHQR" /> ABA KHQR</label>
+            <label><input type="radio" name="payment" value="Credit card" /> Credit card</label>
+          </div>
+        </div>
+        <div class="amount-box">
+          <span>Amount to pay</span>
+          <strong id="checkoutAmount">$0.00 (0 ៛)</strong>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelCheckoutBtn" class="secondary-btn" type="button">Cancel</button>
+          <button class="success-btn" type="submit">Place order</button>
+        </div>
+      </form>
+    </div>
+  ​​  </div>
     </div>
   </div>
 

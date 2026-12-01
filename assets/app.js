@@ -1,3 +1,5 @@
+const EXCHANGE_RATE = 4100;
+
 const products = [
   { id: 1, name: "Wireless Mouse", category: "Peripherals", price: 18.0, stock: 18, image: "assets/images/logo/Wireless Mouse.jpg" },
   { id: 2, name: "Mechanical Keyboard", category: "Peripherals", price: 45.0, stock: 12, image: "assets/images/logo/Mechanical Keyboard.jpg" },
@@ -126,6 +128,19 @@ function updateQty(id, delta) {
   renderCards();
 }
 
+function getCartTotals() {
+  const qty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const vat = subtotal * 0.1;
+  const total = subtotal + vat;
+  return { qty, subtotal, vat, total };
+}
+
+function formatUSDAndKHR(usd) {
+  const khr = Math.round(usd * EXCHANGE_RATE).toLocaleString("en-US");
+  return `$${usd.toFixed(2)} (${khr} ៛)`;
+}
+
 function refreshCart() {
   const countEl = document.getElementById("cartCount");
   const listEl = document.getElementById("cartItems");
@@ -133,10 +148,7 @@ function refreshCart() {
   const vatEl = document.getElementById("vatText");
   const totEl = document.getElementById("totalText");
 
-  const qty = cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const vat = subtotal * 0.1;
-  const total = subtotal + vat;
+  const { qty, subtotal, vat, total } = getCartTotals();
 
   if (countEl) countEl.textContent = qty;
   if (subEl) subEl.textContent = `$${subtotal.toFixed(2)}`;
@@ -173,6 +185,10 @@ function setModalOpen(open) {
   document.getElementById("cartModal")?.classList.toggle("hidden", !open);
 }
 
+function setCheckoutModalOpen(open) {
+  document.getElementById("checkoutModal")?.classList.toggle("hidden", !open);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderCategories();
   renderCards();
@@ -182,15 +198,48 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("cartBtn")?.addEventListener("click", () => setModalOpen(true));
   document.getElementById("closeModalBtn")?.addEventListener("click", () => setModalOpen(false));
   document.getElementById("cartBackdrop")?.addEventListener("click", () => setModalOpen(false));
+
   document.getElementById("checkoutBtn")?.addEventListener("click", () => {
     if (cart.length === 0) {
       alert("Your cart is empty.");
       return;
     }
+    const { total } = getCartTotals();
+    const amountEl = document.getElementById("checkoutAmount");
+    if (amountEl) {
+      amountEl.textContent = formatUSDAndKHR(total);
+    }
+    setModalOpen(false);
+    setCheckoutModalOpen(true);
+  });
+
+  document.getElementById("closeCheckoutBtn")?.addEventListener("click", () => {
+    setCheckoutModalOpen(false);
+  });
+
+  document.getElementById("cancelCheckoutBtn")?.addEventListener("click", () => {
+    setCheckoutModalOpen(false);
+  });
+
+  document.getElementById("checkoutBackdrop")?.addEventListener("click", () => {
+    setCheckoutModalOpen(false);
+  });
+
+  document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    cart.forEach((item) => {
+      const product = products.find((p) => p.id === item.id);
+      if (product) {
+        product.stock = Math.max(0, product.stock - item.qty);
+      }
+    });
+
     alert("Checkout complete!");
     cart = [];
     refreshCart();
     renderCards();
-    setModalOpen(false);
+    e.target.reset();
+    setCheckoutModalOpen(false);
   });
 });
